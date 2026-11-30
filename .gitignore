@@ -1,7 +1,4 @@
+# directories
 .venv
 .vscode
 __pycache__
-plots/
-output/
-working_files/
-config.json

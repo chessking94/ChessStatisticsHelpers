@@ -41,7 +41,7 @@ def run_job(job_name, engine):
 
 
 def run_script(script_path, script_name, parameters=None):
-    cmd_text = fr'"D:\code\src\EngineDetection\.venv\Scripts\python.exe" {script_name}'
+    cmd_text = fr'"D:\code\src\ChessStatisticsHelpers\.venv\Scripts\python.exe" {script_name}'
     cmd_text = f'{cmd_text} {parameters}' if parameters else cmd_text
     logging.info(f'Begin command "{cmd_text}"')
     result = subprocess.run(cmd_text, cwd=script_path, capture_output=True, text=True, shell=True)
@@ -110,8 +110,8 @@ def main():
     parameters = f'-aGame -d{db}'
     run_script(script_path, script_name, parameters)
 
-    # parameters = f'-aEvaluation -d{db}'
-    # run_script(script_path, script_name, parameters)  # TODO: this is taking forever now
+    parameters = f'-aEvaluation -d{db}'
+    run_script(script_path, script_name, parameters)
 
     # step 4: SQL job "Recalculate Fact Table Z-Scores"
     job_name = 'ChessWarehouse - Recalculate Z-Scores'
